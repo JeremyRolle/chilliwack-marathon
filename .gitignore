@@ -1,0 +1,6 @@
+# Only the website files are published
+Media/
+.claude/
+.DS_Store
+README.md
+*.gpx

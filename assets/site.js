@@ -49,7 +49,9 @@ if (bq) {
   const root = document.documentElement, btn = document.querySelector('.motion');
   const store = { get: () => { try { return localStorage.getItem('motion'); } catch { return null; } },
                   set: v => { try { localStorage.setItem('motion', v); } catch {} } };
-  let paused = store.get() === 'off', frame = 0, last = 0, boost = 0, lastY = scrollY, visible = true;
+  let paused = store.get() === 'off', frame = 0, last = 0, boost = 0, lastY = null, y = null, visible = true;
+  // Scroll position comes from scroll events, so the animation never forces a layout to read it.
+  addEventListener('scroll', () => { y = scrollY; }, { passive: true });
   const svg = document.querySelector('.stripes'), check = document.querySelector('.check');
 
   // A runner on each speed line. They move on their own and surge as you scroll.
@@ -64,14 +66,15 @@ if (bq) {
 
   function tick(t) {
     const dt = Math.min((t - last) / 1000, .05); last = t;
-    const dy = scrollY - lastY; lastY = scrollY;
+    const cur = y ?? lastY ?? 0; if (lastY === null) lastY = cur;
+    const dy = cur - lastY; lastY = cur;
     boost = Math.min(5, boost * Math.exp(-3 * dt) + Math.abs(dy) / 60);
     if (visible) runners.forEach(r => {
       r.x += r.speed * (1 + boost) * dt;
       if (r.x > 780) r.x = r.start - r.len;
       place(r);
     });
-    check.style.backgroundPositionX = `${(scrollY * .35) % 22}px`;
+    check.style.backgroundPositionX = `${(cur * .35) % 22}px`;
     frame = requestAnimationFrame(tick);
   }
   function apply() {
@@ -80,7 +83,7 @@ if (bq) {
     btn.hidden = reduce.matches;
     btn.textContent = paused ? 'Play motion' : 'Pause motion';
     cancelAnimationFrame(frame);
-    if (on) { last = performance.now(); lastY = scrollY; frame = requestAnimationFrame(tick); }
+    if (on) { last = performance.now(); lastY = y ?? lastY; frame = requestAnimationFrame(tick); }
     else runners.forEach(place);
   }
   btn.addEventListener('click', () => { paused = !paused; store.set(paused ? 'off' : 'on'); apply(); });

@@ -6,7 +6,7 @@ body{background:var(--ink);color:var(--white);font:400 1.125rem/1.55 var(--wide)
 a{color:inherit}
 :focus-visible{outline:3px solid var(--green);outline-offset:3px}
 .skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;color:#000;padding:8px;z-index:9}
-h1,h2,h3,.btn{font-family:var(--wide);font-stretch:125%;font-weight:900;font-style:italic;text-transform:uppercase;line-height:1.05;letter-spacing:-.015em;text-wrap:balance}
+h1,h2,h3,.slogan,.btn{font-family:var(--wide);font-stretch:125%;font-weight:900;font-style:italic;text-transform:uppercase;line-height:1.05;letter-spacing:-.015em;text-wrap:balance}
 h1{font-size:clamp(2.1rem,4.6vw,4.3rem)}
 h2{font-size:clamp(1.6rem,3vw,2.7rem)}
 h3{font-size:1.2rem}
@@ -101,8 +101,8 @@ footer .check{height:22px}
 /* home */
 .hero{position:relative;overflow:hidden}
 .hero .wrap{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:min(760px,calc(100vh - 98px));padding-block:72px}
-.hero h1{font-size:clamp(1.75rem,6.1vw,5.9rem)}
-.hero h1 span{display:block}
+.hero .slogan{font-size:clamp(1.75rem,6.1vw,5.9rem)}
+.hero .slogan span{display:block}
 .when{font-size:clamp(1.15rem,1.7vw,1.5rem);margin-top:28px}
 .hero .btns{margin-top:40px}
 .lineup ul{list-style:none;padding:0;margin-top:40px}
@@ -111,7 +111,7 @@ footer .check{height:22px}
 .lineup span{font-size:clamp(1.15rem,2vw,1.6rem);font-weight:700}
 .lineup b{font:700 clamp(1.8rem,3vw,2.5rem)/1 var(--cond);white-space:nowrap}
 .lineup a:hover{color:var(--green)}
-@media(max-width:900px){h1{font-size:clamp(1.8rem,7.4vw,3.6rem)}.hero h1{font-size:clamp(1.4rem,7.6vw,4.4rem)}
+@media(max-width:900px){h1{font-size:clamp(1.8rem,7.4vw,3.6rem)}.hero .slogan{font-size:clamp(1.4rem,7.6vw,4.4rem)}
 .hero .wrap{justify-content:flex-start;min-height:0;padding-block:64px 250px}
 }
 .stripes{inset:auto 0 0 auto}
@@ -136,8 +136,8 @@ header{view-transition-name:site-header}
 .btn{transition:transform .2s cubic-bezier(.2,.8,.2,1),background-color .15s,border-color .15s}
 .btn:hover{transform:translateX(6px)}.btn:active{transform:translateX(12px)}
 @media(prefers-reduced-motion:no-preference){
-.hero h1 span{animation:launch .75s cubic-bezier(.12,.85,.2,1) backwards}
-.hero h1 span+span{animation-delay:.14s}
+.hero .slogan span{animation:launch .75s cubic-bezier(.12,.85,.2,1) backwards}
+.hero .slogan span+span{animation-delay:.14s}
 .hero .when,.hero .btns{animation:launch .6s .34s cubic-bezier(.12,.85,.2,1) backwards}
 .top h1{animation:launch .6s cubic-bezier(.12,.85,.2,1) backwards}
 .lane{animation:lane .8s calc(.2s + var(--i)*45ms) cubic-bezier(.2,.8,.2,1) backwards}
@@ -211,12 +211,14 @@ header{view-transition-name:site-header}
 .t1{padding-block:36px}
 @media(max-width:600px){.tier{grid-template-columns:1fr}}
 /* home hero: short headline set large, facts as condensed lines */
-.hero h1{font-size:clamp(2.2rem,8.6vw,8rem);line-height:.98}
+.hero .slogan{font-size:clamp(2.2rem,8.6vw,8rem);line-height:.98}
 .hero ul.fast{list-style:none;padding:0;max-width:none;margin-top:30px;font:700 clamp(1.7rem,2.5vw,2.4rem)/1.2 var(--cond)}
 .hero .when{font-weight:700}
 @media(min-width:901px){.hero .wrap{padding-block:56px 150px}}
-@media(max-width:900px){.hero h1{font-size:clamp(2.2rem,11.4vw,6.4rem)}}
+@media(max-width:900px){.hero .slogan{font-size:clamp(2.2rem,11.4vw,6.4rem)}}
 .hero ul.fast{display:flex;column-gap:.6em;white-space:nowrap}
 .hero ul.fast li+li::before{content:"";display:inline-block;width:3px;height:.78em;background:var(--pink);transform:skewX(-14deg);margin-right:.6em;vertical-align:-.04em}
 /* only the lower five lines are used, so phones need less room for them */
 @media(max-width:900px){.hero .wrap{padding-bottom:calc(15vw + 88px)}}
+
+.about h1{font-size:clamp(1.9rem,3.6vw,3.3rem);margin-bottom:22px}.about .lead a{color:var(--green)}.about dl.facts{margin-top:8px}

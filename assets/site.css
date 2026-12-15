@@ -236,3 +236,6 @@ header{view-transition-name:site-header}
 footer .social{display:flex;gap:24px;font:700 1.25rem var(--cond);text-transform:uppercase}
 .row .dtitle{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-bottom:8px}.row .dtitle h2{margin:0}
 .row .presenter{font:800 1.15rem/1 var(--cond);text-transform:uppercase;letter-spacing:.03em;color:var(--c,var(--pink));margin:0}
+.row .acts{display:flex;flex-direction:column;gap:12px;align-items:stretch;text-align:center}
+.row .acts .soon{margin:0}
+@media(max-width:900px){.row .acts{justify-self:start}}

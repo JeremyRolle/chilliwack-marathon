@@ -12,6 +12,11 @@ document.querySelectorAll('[data-interest]').forEach(a => a.addEventListener('cl
   document.querySelector('#interest').value = a.dataset.interest;
 }));
 
+// Registration buttons switch to "Register now" when Race Roster opens.
+if (Date.now() >= Date.parse('2027-01-15T12:00:00-08:00')) {
+  document.querySelectorAll('[data-register]').forEach(a => { a.textContent = 'Register now'; });
+}
+
 const form = document.querySelector('#signup');
 if (form) {
   const cfg = window.SITE_CONFIG || {}, note = document.querySelector('#signup-note');

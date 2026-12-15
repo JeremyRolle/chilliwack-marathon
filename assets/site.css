@@ -67,6 +67,7 @@ thead{border-bottom:4px solid var(--pink)}
 label{display:block;font-weight:700;margin-bottom:6px}
 input,select{width:100%;font:500 1.125rem var(--wide);padding:15px;border:3px solid var(--ink);background:#fff;color:var(--ink);border-radius:0}
 .field{margin-bottom:18px}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}@media(max-width:520px){.names{grid-template-columns:1fr}}
 .calc{border:3px solid #fff;padding:clamp(20px,3vw,36px)}
 .calc .time{font:800 clamp(5rem,9vw,7.5rem)/1 var(--cond);color:var(--green)}
 .calc .pace{font-weight:700}
